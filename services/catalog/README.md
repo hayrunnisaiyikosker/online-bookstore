@@ -48,3 +48,13 @@ Load `.env` as shown above, then set the test database name (PowerShell):
     alembic upgrade head                      # apply
     alembic check                             # models and migrations match
     alembic revision --autogenerate -m "..."  # after changing models
+
+## API
+
+All catalog routes are under `/api/v1`; try them at `/docs`. Admin routes need the
+`X-User-Id` and `X-User-Role: admin` headers, which the API Gateway will set.
+The service must not be reachable directly by clients.
+
+Sample data for local development:
+
+    python -m scripts.seed

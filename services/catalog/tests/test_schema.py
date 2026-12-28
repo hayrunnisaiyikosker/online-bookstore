@@ -1,48 +1,18 @@
-"""Schema tests against a real PostgreSQL database.
+"""Schema tests against a real PostgreSQL database (see conftest.py)."""
 
-They are skipped unless CATALOG_TEST_DB_NAME is set. The named database is
-emptied by these tests, so its name must end with "_test".
-"""
-
-import os
 from decimal import Decimal
-from pathlib import Path
 
 import pytest
-from alembic import command
-from alembic.config import Config
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.core.config import load_settings
-from app.db.session import create_db_engine
 from app.models import Author, Book, BookAuthor, Genre, Publisher
 
-TEST_DB = os.environ.get("CATALOG_TEST_DB_NAME", "")
-pytestmark = pytest.mark.skipif(not TEST_DB, reason="CATALOG_TEST_DB_NAME is not set")
-
-
-@pytest.fixture(scope="module")
-def engine():
-    if not TEST_DB.endswith("_test"):
-        pytest.fail('CATALOG_TEST_DB_NAME must end with "_test".')
-    with pytest.MonkeyPatch.context() as patch:
-        patch.setenv("CATALOG_DB_NAME", TEST_DB)
-        config = Config(str(Path(__file__).parents[1] / "alembic.ini"))
-        command.downgrade(config, "base")
-        command.upgrade(config, "head")
-        command.check(config)  # fails if models and migration differ
-        engine = create_db_engine(load_settings())
-        yield engine
-        engine.dispose()
-        command.downgrade(config, "base")
-
-
 @pytest.fixture
-def session(engine):
+def session(db_engine):
     # Everything a test writes is rolled back afterwards.
-    with engine.connect() as connection:
+    with db_engine.connect() as connection:
         transaction = connection.begin()
         with Session(bind=connection, join_transaction_mode="create_savepoint") as session:
             yield session
