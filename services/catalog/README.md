@@ -34,11 +34,17 @@ In a container, start with `--host 0.0.0.0`.
 
     pytest
 
-No database is needed.
+Schema tests are skipped unless a test database is configured. **They empty that database**, so its name must end with `_test`.
+
+    docker exec catalog-db createdb -U catalog_app catalog_test
+
+Load `.env` as shown above, then set the test database name (PowerShell):
+
+    $env:CATALOG_TEST_DB_NAME = "catalog_test"
+    pytest
 
 ## Migrations
 
-There are no migrations yet. After the schema is approved:
-
-    alembic revision --autogenerate -m "message"
-    alembic upgrade head
+    alembic upgrade head                      # apply
+    alembic check                             # models and migrations match
+    alembic revision --autogenerate -m "..."  # after changing models
