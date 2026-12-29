@@ -5,7 +5,7 @@ export default function FavoriteButton({ id }) {
   const saved = ids.includes(id)
   return (
     <button className="quiet" aria-pressed={saved} onClick={() => toggle(id)}>
-      {saved ? 'Saved to favorites' : 'Add to favorites'}
+      {saved ? 'Remove from favorites' : 'Add to favorites'}
     </button>
   )
 }

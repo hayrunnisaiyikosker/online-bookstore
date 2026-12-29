@@ -1,5 +1,12 @@
 import { useApi } from './api.js'
 
+const RANGES = [
+  ['Any price', '', ''],
+  ['Up to 150 TL', '', '150'],
+  ['150.01 – 300 TL', '150.01', '300'],
+  ['Over 300 TL', '300.01', ''],
+]
+
 export default function Filters({ params, update, clear }) {
   const genres = useApi('/books/genres?page_size=100')
   const authors = useApi('/books/authors?page_size=100')
@@ -25,7 +32,21 @@ export default function Filters({ params, update, clear }) {
 
   return (
     <aside className="stack filters" aria-label="Filters">
-      {select('Genre', 'genre_id', genres)}
+      <div>
+        <strong>Genres</strong>
+        {[{ id: '', name: 'All books' }, ...(genres.data?.items ?? [])].map((g) => (
+          <button key={g.id} className="option" aria-pressed={(params.get('genre_id') ?? '') === g.id}
+            onClick={() => update('genre_id', g.id)}>{g.name}</button>
+        ))}
+      </div>
+      <div>
+        <strong>Price</strong>
+        {RANGES.map(([label, min, max]) => (
+          <button key={label} className="option"
+            aria-pressed={(params.get('min_price') ?? '') === min && (params.get('max_price') ?? '') === max}
+            onClick={() => update({ min_price: min, max_price: max })}>{label}</button>
+        ))}
+      </div>
       {select('Author', 'author_id', authors)}
       {select('Publisher', 'publisher_id', publishers)}
       <form onSubmit={setPrice} key={`${params.get('min_price')}-${params.get('max_price')}`}>

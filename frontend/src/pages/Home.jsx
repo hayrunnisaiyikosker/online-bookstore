@@ -1,7 +1,21 @@
 import { Link } from 'react-router'
 import { useApi } from '../api.js'
 import { price } from '../format.js'
+import BookCard from '../BookCard.jsx'
 import Cover from '../Cover.jsx'
+
+function Shelf({ genre }) {
+  const { data } = useApi(`/books?genre_id=${genre.id}&page_size=8`)
+  if (!data?.items.length) return null
+  return (
+    <section>
+      <h2><Link to={`/books?genre_id=${genre.id}`}>{genre.name} →</Link></h2>
+      <ul className="grid shelf">
+        {data.items.map((book) => <BookCard key={book.id} book={book} />)}
+      </ul>
+    </section>
+  )
+}
 
 const names = (book) => book.authors.map((a) => a.name).join(', ')
 
@@ -37,18 +51,13 @@ export default function Home() {
         </nav>
       </section>
 
-      <ul className="grid">
-        {others.map((book) => (
-          <li key={book.id}>
-            <Link to={`/books/${book.id}`}>
-              <Cover book={book} />
-              <h2>{book.title}</h2>
-            </Link>
-            <p>{names(book)}</p>
-            <p>{price(book.price)}{!book.in_stock && ' · Out of stock'}</p>
-          </li>
-        ))}
-      </ul>
+      <section>
+        <h2>Latest arrivals</h2>
+        <ul className="grid shelf">
+          {others.map((book) => <BookCard key={book.id} book={book} />)}
+        </ul>
+      </section>
+      {genres.data?.items.map((genre) => <Shelf key={genre.id} genre={genre} />)}
       <p><Link to="/books">All books →</Link></p>
     </>
   )
