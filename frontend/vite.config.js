@@ -7,9 +7,14 @@ import react from '@vitejs/plugin-react'
 // It affects the dev server, never the production build.
 const devAdmin = process.env.npm_lifecycle_event === 'dev:admin'
 
+// Login and profile are served by the API Gateway.
+const gateway = process.env.BOOKNEST_GATEWAY_URL ?? 'http://127.0.0.1:8080'
+
 export default defineConfig({
   plugins: [react()],
   server: { proxy: {
+      '/api/auth': gateway,
+      '/api/users': gateway,
       '/api': { target: 'http://127.0.0.1:8000', headers: devAdmin ? { 'X-User-Id': 'dev', 'X-User-Role': 'admin' } : {},
         rewrite: (path) => path.replace(/^\/api/, '') },
     } },

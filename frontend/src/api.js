@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 
+import { request } from './session.js'
+
 export function useApi(path) {
   const [state, setState] = useState({ path, loading: true })
 
   useEffect(() => {
     const controller = new AbortController()
     setState({ path, loading: true })
-    fetch(`/api${path}`, { signal: controller.signal })
+    request(path, { signal: controller.signal })
       .then(async (response) => {
         const body = await response.json().catch(() => null)
         if (!response.ok || !body) {
@@ -25,7 +27,7 @@ export function useApi(path) {
 }
 
 export async function send(method, path, body) {
-  const response = await fetch(`/api${path}`, {
+  const response = await request(path, {
     method,
     headers: body ? { 'Content-Type': 'application/json' } : {},
     body: body ? JSON.stringify(body) : undefined,
@@ -33,7 +35,7 @@ export async function send(method, path, body) {
   if (response.status === 204) return null
   const result = await response.json().catch(() => null)
   if (!response.ok) {
-    const error = result?.error
+    const error = result?.error ?? result
     const fields = error?.details
       ?.filter((d) => d.location)
       .map((d) => `${d.location.at(-1)}: ${d.message}`)

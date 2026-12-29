@@ -1,9 +1,14 @@
-import { Link, useNavigate, useSearchParams } from 'react-router'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
+
+import { getUser, logout } from './session.js'
 
 export default function Header() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
+  useLocation()
   const current = params.get('q') ?? ''
+
+  const user = getUser()
 
   function search(event) {
     event.preventDefault()
@@ -19,7 +24,16 @@ export default function Header() {
           maxLength={100} defaultValue={current} />
         <button>Search</button>
       </form>
-      <nav><Link to="/books">Books</Link></nav>
+      <nav className="tags">
+        <Link to="/books">Books</Link>
+        {user?.role?.toLowerCase() === 'admin' && <Link to="/admin/books">Admin</Link>}
+        {user ? (
+          <>
+            <Link to="/profile">{user.fullName}</Link>
+            <button onClick={() => { logout(); navigate('/') }}>Log out</button>
+          </>
+        ) : <Link to="/login">Log in</Link>}
+      </nav>
     </header>
   )
 }
