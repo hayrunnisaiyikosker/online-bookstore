@@ -9,16 +9,16 @@ from sqlalchemy import text
 from app.main import create_app
 
 ADMIN = {"X-User-Id": "1", "X-User-Role": "admin"}
-API = "/api/v1"
+API = ""
 
 
 def test_admin_requires_identity(client):
-    assert client.post(f"{API}/admin/books", json={}).status_code == 401
+    assert client.post(f"{API}/books", json={}).status_code == 401
 
 
 def test_admin_requires_admin_role(client):
     headers = {"X-User-Id": "1", "X-User-Role": "customer"}
-    assert client.delete(f"{API}/admin/genres/{uuid.uuid4()}", headers=headers).status_code == 403
+    assert client.delete(f"{API}/books/genres/{uuid.uuid4()}", headers=headers).status_code == 403
 
 
 @pytest.fixture
@@ -26,18 +26,18 @@ def api(db_engine):
     with TestClient(create_app(db_engine.settings)) as client:
         yield client
     with db_engine.begin() as connection:
-        connection.execute(text("TRUNCATE books, authors, genres, publishers CASCADE"))
+        connection.execute(text("TRUNCATE books, authors, genres, publishers, stock_operations CASCADE"))
 
 
 def add(api, resource, name):
-    response = api.post(f"{API}/admin/{resource}", json={"name": name}, headers=ADMIN)
+    response = api.post(f"{API}/books/{resource}", json={"name": name}, headers=ADMIN)
     assert response.status_code == 201, response.text
     return response.json()["id"]
 
 
 def add_book(api, author_id, **values):
     body = {"title": "Sample", "author_ids": [author_id], "price": "10.00"} | values
-    response = api.post(f"{API}/admin/books", json=body, headers=ADMIN)
+    response = api.post(f"{API}/books", json=body, headers=ADMIN)
     assert response.status_code == 201, response.text
     return response.json()
 
@@ -88,7 +88,7 @@ def test_search_filter_sort_and_pages(api):
 def test_update_book(api):
     first, second = add(api, "authors", "First"), add(api, "authors", "Second")
     book = add_book(api, first, stock_quantity=5)
-    url = f"{API}/admin/books/{book['id']}"
+    url = f"{API}/books/{book['id']}"
 
     updated = api.patch(url, json={"author_ids": [second, first]}, headers=ADMIN).json()
     assert [a["name"] for a in updated["authors"]] == ["Second", "First"]
@@ -111,15 +111,15 @@ def test_conflicts_and_removal(api):
     author = add(api, "authors", "Writer")
     book = add_book(api, author, isbn="9780000000000")
     duplicate = {"title": "B", "author_ids": [author], "price": "1", "isbn": "9780000000000"}
-    assert api.post(f"{API}/admin/books", json=duplicate, headers=ADMIN).status_code == 409
+    assert api.post(f"{API}/books", json=duplicate, headers=ADMIN).status_code == 409
 
     add(api, "genres", "Drama")
-    again = api.post(f"{API}/admin/genres", json={"name": "DRAMA"}, headers=ADMIN)
+    again = api.post(f"{API}/books/genres", json={"name": "DRAMA"}, headers=ADMIN)
     assert again.status_code == 409
-    assert api.delete(f"{API}/admin/authors/{author}", headers=ADMIN).status_code == 409
+    assert api.delete(f"{API}/books/authors/{author}", headers=ADMIN).status_code == 409
 
-    url = f"{API}/admin/books/{book['id']}"
+    url = f"{API}/books/{book['id']}"
     assert api.delete(url, headers=ADMIN).status_code == 204
     assert api.get(f"{API}/books/{book['id']}").status_code == 404
     assert titles(api) == []
-    assert api.get(url, headers=ADMIN).json()["is_active"] is False
+    assert api.get(f"/books/admin/{book['id']}", headers=ADMIN).json()["is_active"] is False

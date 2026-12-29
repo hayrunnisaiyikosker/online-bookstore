@@ -5,5 +5,7 @@ import react from '@vitejs/plugin-react'
 // Later, point the target at the API Gateway.
 export default defineConfig({
   plugins: [react()],
-  server: { proxy: { '/api': 'http://127.0.0.1:8000' } },
+  server: { proxy: {
+      '/api': { target: 'http://127.0.0.1:8000', rewrite: (path) => path.replace(/^\/api/, '') },
+    } },
 })

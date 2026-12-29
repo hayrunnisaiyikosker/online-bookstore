@@ -6,7 +6,7 @@ export function useApi(path) {
   useEffect(() => {
     const controller = new AbortController()
     setState({ path, loading: true })
-    fetch(`/api/v1${path}`, { signal: controller.signal })
+    fetch(`/api${path}`, { signal: controller.signal })
       .then(async (response) => {
         const body = await response.json().catch(() => null)
         if (!response.ok || !body) {

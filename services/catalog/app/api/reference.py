@@ -14,9 +14,9 @@ from app.schemas.catalog import GenreBody, Named, NameBody, Page
 
 
 def build_routers(resource: str, model, body_type) -> tuple[APIRouter, APIRouter]:
-    public = APIRouter(prefix=f"/{resource}", tags=[resource])
+    public = APIRouter(prefix=f"/books/{resource}", tags=[resource])
     admin = APIRouter(
-        prefix=f"/admin/{resource}",
+        prefix=f"/books/{resource}",
         tags=[f"admin: {resource}"],
         dependencies=[Depends(require_admin)],
     )

@@ -51,8 +51,11 @@ Load `.env` as shown above, then set the test database name (PowerShell):
 
 ## API
 
-All catalog routes are under `/api/v1`; try them at `/docs`. Admin routes need the
-`X-User-Id` and `X-User-Role: admin` headers, which the API Gateway will set.
+- Public: `GET /books`, `GET /books/{id}`, `GET /books/genres|authors|publishers`
+- Admin (`X-User-Id` and `X-User-Role: admin`): `POST /books`, `PATCH|DELETE /books/{id}`,
+  `GET /books/admin[/{id}]`, and writes under `/books/genres|authors|publishers`
+- Internal, blocked by the gateway: `POST /books/stock/reduce`, `POST /books/stock/restore`
+
 The service must not be reachable directly by clients.
 
 Sample data for local development:

@@ -16,7 +16,7 @@ from app.services import books as service
 
 router = APIRouter(prefix="/books", tags=["books"])
 admin_router = APIRouter(
-    prefix="/admin/books", tags=["admin: books"], dependencies=[Depends(require_admin)]
+    prefix="/books", tags=["admin: books"], dependencies=[Depends(require_admin)]
 )
 
 
@@ -63,12 +63,12 @@ def read_book(book_id: uuid.UUID, session: SessionDep):
     return service.to_detail(book)
 
 
-@admin_router.get("", response_model=Page[AdminBook])
+@admin_router.get("/admin", response_model=Page[AdminBook])
 def admin_list_books(session: SessionDep, filters: Filters, is_active: bool | None = None):
     return _page(session, filters, service.to_admin, is_active=is_active)
 
 
-@admin_router.get("/{book_id}", response_model=AdminBook)
+@admin_router.get("/admin/{book_id}", response_model=AdminBook)
 def admin_read_book(book_id: uuid.UUID, session: SessionDep):
     book = repository.get_book(session, book_id)
     if book is None:

@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.api import books, reference
+from app.api import books, reference, stock
 from app.api.health import router as health_router
 from app.core.config import Settings, load_settings
 from app.core.errors import register_error_handlers
@@ -27,8 +27,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="BookNest Catalog Service", version="0.1.0", lifespan=lifespan)
     register_error_handlers(app)
     app.include_router(health_router)
-    for router in (books.router, books.admin_router, *reference.ROUTERS):
-        app.include_router(router, prefix="/api/v1")
+    # Fixed paths come first, so "/books/{book_id}" does not capture them.
+    for router in (*reference.ROUTERS, stock.router, books.admin_router, books.router):
+        app.include_router(router)
     return app
 
 
