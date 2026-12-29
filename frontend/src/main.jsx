@@ -4,6 +4,9 @@ import Home from './pages/Home.jsx'
 import Header from './Header.jsx'
 import Books from './pages/Books.jsx'
 import BookDetails from './pages/BookDetails.jsx'
+import AdminBooks from './pages/AdminBooks.jsx'
+import AdminBookForm from './pages/AdminBookForm.jsx'
+import AdminLists from './pages/AdminLists.jsx'
 import './styles.css'
 
 createRoot(document.getElementById('root')).render(
@@ -14,6 +17,9 @@ createRoot(document.getElementById('root')).render(
         <Route path="/" element={<Home />} />
         <Route path="/books" element={<Books />} />
         <Route path="/books/:id" element={<BookDetails />} />
+        <Route path="/admin/books" element={<AdminBooks />} />
+        <Route path="/admin/books/:id" element={<AdminBookForm />} />
+        <Route path="/admin/lists" element={<AdminLists />} />
         <Route path="*" element={<p>Page not found.</p>} />
       </Routes>
     </main>
