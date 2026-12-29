@@ -1,5 +1,6 @@
-import { useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 import { useApi } from '../api.js'
+import { price } from '../format.js'
 import Cover from '../Cover.jsx'
 
 export default function BookDetails() {
@@ -13,12 +14,15 @@ export default function BookDetails() {
     <article className="details">
       <Cover book={book} />
       <div>
+        <Link to="/books">← All books</Link>
         <h1>{book.title}</h1>
         <p>{book.authors.map((a) => a.name).join(', ')}</p>
-        <p><strong>{book.price}</strong> · {book.in_stock ? 'In stock' : 'Out of stock'}</p>
+        <p><strong>{price(book.price)}</strong> · {book.in_stock ? 'In stock' : 'Out of stock'}</p>
         <p>{book.description}</p>
         <p>{[book.publisher?.name, book.publication_year, book.isbn].filter(Boolean).join(' · ')}</p>
-        <p>{book.genres.map((g) => g.name).join(', ')}</p>
+        <p className="tags">
+          {book.genres.map((g) => <Link key={g.id} to={`/books?genre_id=${g.id}`}>{g.name}</Link>)}
+        </p>
       </div>
     </article>
   )
