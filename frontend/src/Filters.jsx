@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useApi } from './api.js'
 
 const RANGES = [
@@ -8,6 +9,7 @@ const RANGES = [
 ]
 
 export default function Filters({ params, update, clear }) {
+  const [open, setOpen] = useState(false)
   const genres = useApi('/books/genres?page_size=100')
   const authors = useApi('/books/authors?page_size=100')
   const publishers = useApi('/books/publishers?page_size=100')
@@ -31,7 +33,10 @@ export default function Filters({ params, update, clear }) {
   }
 
   return (
-    <aside className="stack filters" aria-label="Filters">
+    <aside className={open ? 'stack filters open' : 'stack filters'} aria-label="Filters">
+      <button className="toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {open ? 'Hide filters' : 'Show filters'}
+      </button>
       <div>
         <strong>Genres</strong>
         {[{ id: '', name: 'All books' }, ...(genres.data?.items ?? [])].map((g) => (

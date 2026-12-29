@@ -1,6 +1,7 @@
-import { useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { useApi } from '../api.js'
 import BookCard from '../BookCard.jsx'
+import Pagination from '../Pagination.jsx'
 import Filters from '../Filters.jsx'
 
 export default function Books() {
@@ -22,6 +23,7 @@ export default function Books() {
 
   return (
     <>
+      <p className="crumbs"><Link to="/">Home</Link> / Books</p>
       <h1>{params.get('q') ? `Results for “${params.get('q')}”` : 'Books'}</h1>
       <div className="shop">
         <Filters params={params} update={update} clear={() => setParams(params.get('q') ? { q: params.get('q') } : {})} />
@@ -45,11 +47,9 @@ export default function Books() {
         {data?.items.map((book) => <BookCard key={book.id} book={book} />)}
       </ul>
 
-      {data && data.total > data.page_size && (
-        <p className="pager">
-          <button disabled={page <= 1} onClick={() => update('page', String(page - 1))}>Previous</button>
-          <button disabled={page * data.page_size >= data.total} onClick={() => update('page', String(page + 1))}>Next</button>
-        </p>
+      {data && (
+        <Pagination page={page} total={Math.ceil(data.total / data.page_size)}
+          onChange={(n) => update('page', String(n))} />
       )}
         </div>
       </div>

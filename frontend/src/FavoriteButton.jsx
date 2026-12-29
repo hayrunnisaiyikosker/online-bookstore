@@ -1,11 +1,15 @@
 import { useFavorites } from './favorites.js'
+import Icon from './Icon.jsx'
 
-export default function FavoriteButton({ id }) {
+export default function FavoriteButton({ id, compact }) {
   const [ids, toggle] = useFavorites()
   const saved = ids.includes(id)
+  const label = saved ? 'Remove from favorites' : 'Add to favorites'
   return (
-    <button className="quiet" aria-pressed={saved} onClick={() => toggle(id)}>
-      {saved ? 'Remove from favorites' : 'Add to favorites'}
+    <button className={compact ? 'heart' : 'quiet'} title={label}
+      aria-label={compact ? label : undefined} onClick={() => toggle(id)}>
+      <Icon name="heart" filled={saved} />
+      {!compact && <span>{label}</span>}
     </button>
   )
 }
