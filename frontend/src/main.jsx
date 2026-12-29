@@ -9,6 +9,7 @@ import AdminBookForm from './pages/AdminBookForm.jsx'
 import AdminLists from './pages/AdminLists.jsx'
 import { Login, Register } from './pages/Auth.jsx'
 import Profile from './pages/Profile.jsx'
+import Favorites from './pages/Favorites.jsx'
 import './styles.css'
 
 createRoot(document.getElementById('root')).render(
@@ -25,6 +26,7 @@ createRoot(document.getElementById('root')).render(
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/profile" element={<Profile />} />
+        <Route path="/favorites" element={<Favorites />} />
         <Route path="*" element={<p>Page not found.</p>} />
       </Routes>
     </main>

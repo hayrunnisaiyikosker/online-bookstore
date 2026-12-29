@@ -1,31 +1,33 @@
-import { Link, useSearchParams } from 'react-router'
+import { useSearchParams } from 'react-router'
 import { useApi } from '../api.js'
-import { price } from '../format.js'
-import Cover from '../Cover.jsx'
+import BookCard from '../BookCard.jsx'
+import Filters from '../Filters.jsx'
 
 export default function Books() {
   const [params, setParams] = useSearchParams()
   const { data, error, loading } = useApi(`/books?${params}`)
-  const genres = useApi('/books/genres?page_size=100')
   const page = Number(params.get('page') ?? 1)
 
+  // Accepts one name and value, or an object with several.
   function update(name, value) {
     const next = new URLSearchParams(params)
-    if (value) next.set(name, value)
-    else next.delete(name)
-    if (name !== 'page') next.delete('page')
+    const changes = typeof name === 'string' ? { [name]: value } : name
+    for (const [key, v] of Object.entries(changes)) {
+      if (v) next.set(key, v)
+      else next.delete(key)
+    }
+    if (!('page' in changes)) next.delete('page')
     setParams(next)
   }
 
   return (
     <>
       <h1>{params.get('q') ? `Results for “${params.get('q')}”` : 'Books'}</h1>
+      <div className="shop">
+        <Filters params={params} update={update} clear={() => setParams(params.get('q') ? { q: params.get('q') } : {})} />
+        <div>
+      <p>{data && `${data.total} books`}</p>
       <div className="filters">
-        <select aria-label="Genre" value={params.get('genre_id') ?? ''}
-          onChange={(e) => update('genre_id', e.target.value)}>
-          <option value="">All genres</option>
-          {genres.data?.items.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
-        </select>
         <select aria-label="Sort" value={params.get('sort') ?? 'newest'}
           onChange={(e) => update('sort', e.target.value)}>
           <option value="newest">Newest</option>
@@ -40,16 +42,7 @@ export default function Books() {
       {data?.items.length === 0 && <p>No books found.</p>}
 
       <ul className="grid">
-        {data?.items.map((book) => (
-          <li key={book.id}>
-            <Link to={`/books/${book.id}`}>
-              <Cover book={book} />
-              <h2>{book.title}</h2>
-            </Link>
-            <p>{book.authors.map((a) => a.name).join(', ')}</p>
-            <p>{price(book.price)}{!book.in_stock && ' · Out of stock'}</p>
-          </li>
-        ))}
+        {data?.items.map((book) => <BookCard key={book.id} book={book} />)}
       </ul>
 
       {data && data.total > data.page_size && (
@@ -58,6 +51,8 @@ export default function Books() {
           <button disabled={page * data.page_size >= data.total} onClick={() => update('page', String(page + 1))}>Next</button>
         </p>
       )}
+        </div>
+      </div>
     </>
   )
 }

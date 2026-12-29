@@ -26,6 +26,7 @@ export default function Header() {
       </form>
       <nav className="tags">
         <Link to="/books">Books</Link>
+        <Link to="/favorites">Favorites</Link>
         {user?.role?.toLowerCase() === 'admin' && <Link to="/admin/books">Admin</Link>}
         {user ? (
           <>

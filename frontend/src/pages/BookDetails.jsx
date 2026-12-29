@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router'
 import { useApi } from '../api.js'
 import { price } from '../format.js'
+import FavoriteButton from '../FavoriteButton.jsx'
 import Cover from '../Cover.jsx'
 
 export default function BookDetails() {
@@ -18,6 +19,7 @@ export default function BookDetails() {
         <h1>{book.title}</h1>
         <p>{book.authors.map((a) => a.name).join(', ')}</p>
         <p><strong>{price(book.price)}</strong> · {book.in_stock ? 'In stock' : 'Out of stock'}</p>
+        <FavoriteButton id={book.id} />
         <p>{book.description}</p>
         <p>{[book.publisher?.name, book.publication_year, book.isbn].filter(Boolean).join(' · ')}</p>
         <p className="tags">
