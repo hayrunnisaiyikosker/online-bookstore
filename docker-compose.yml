@@ -1,0 +1,43 @@
+# A fixed name, so the database survives if this folder is renamed or moved.
+name: booknest
+
+services:
+  user-db:
+    image: mongo:8
+    ports:
+      - "127.0.0.1:27018:27017" # only for this computer, used by npm run dev and npm test
+    volumes:
+      - user-db-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  user-service:
+    build: ./user-service
+    environment:
+      PORT: 3001
+      MONGO_URL: mongodb://user-db:27017/booknest_users
+      JWT_SECRET: ${JWT_SECRET:?Add JWT_SECRET to the .env file next to docker-compose.yml}
+    depends_on:
+      user-db:
+        condition: service_healthy
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "8080:8080" # the only way in from outside
+    environment:
+      PORT: 8080
+      USER_SERVICE_URL: http://user-service:3001
+      CATALOG_SERVICE_URL: http://book-catalog-service:8000
+      ORDER_SERVICE_URL: http://order-service:8081
+      FRONTEND_URL: http://localhost:5173
+      JWT_SECRET: ${JWT_SECRET:?Add JWT_SECRET to the .env file next to docker-compose.yml}
+    depends_on:
+      user-service:
+        condition: service_healthy
+
+volumes:
+  user-db-data:
