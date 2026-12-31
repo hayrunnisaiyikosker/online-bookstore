@@ -1,3 +1,4 @@
+import { t } from '../i18n.js'
 import { Link } from 'react-router'
 import { useApi } from '../api.js'
 import { price } from '../format.js'
@@ -23,10 +24,10 @@ export default function Home() {
   const books = useApi('/books?page_size=6')
   const genres = useApi('/books/genres?page_size=100')
 
-  if (books.loading) return <p>Loading…</p>
+  if (books.loading) return <p>{t('Loading…')}</p>
   if (books.error) return <p role="alert">{books.error}</p>
   const [featured, ...others] = books.data.items
-  if (!featured) return <p>No books yet.</p>
+  if (!featured) return <p>{t('No books yet.')}</p>
 
   return (
     <>
@@ -35,13 +36,13 @@ export default function Home() {
           <Cover book={featured} />
         </Link>
         <div>
-          <p className="kicker">New on the shelves</p>
+          <p className="kicker">{t('New on the shelves')}</p>
           <h1>{featured.title}</h1>
           <p>{names(featured)} · {price(featured.price)}</p>
-          <Link to={`/books/${featured.id}`}>View book</Link>
+          <Link to={`/books/${featured.id}`}>{t('View book')}</Link>
         </div>
-        <nav aria-label="Genres">
-          <h2>Genres</h2>
+        <nav aria-label={t('Genres')}>
+          <h2>{t('Genres')}</h2>
           {genres.error && <p role="alert">{genres.error}</p>}
           <ul>
             {genres.data?.items.map((g) => (
@@ -52,13 +53,13 @@ export default function Home() {
       </section>
 
       <section>
-        <h2>Latest arrivals</h2>
+        <h2>{t('Latest arrivals')}</h2>
         <ul className="grid shelf">
           {others.map((book) => <BookCard key={book.id} book={book} />)}
         </ul>
       </section>
       {genres.data?.items.map((genre) => <Shelf key={genre.id} genre={genre} />)}
-      <p><Link to="/books">All books →</Link></p>
+      <p><Link to="/books">{t('All books →')}</Link></p>
     </>
   )
 }

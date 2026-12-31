@@ -1,3 +1,4 @@
+import { t } from './i18n.js'
 import { useState } from 'react'
 import { useApi } from './api.js'
 
@@ -17,7 +18,7 @@ export default function Filters({ params, update, clear }) {
   const select = (label, name, result) => (
     <label>{label}
       <select value={params.get(name) ?? ''} onChange={(e) => update(name, e.target.value)}>
-        <option value="">All</option>
+        <option value="">{t('All')}</option>
         {result.data?.items.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
       </select>
     </label>
@@ -33,38 +34,38 @@ export default function Filters({ params, update, clear }) {
   }
 
   return (
-    <aside className={open ? 'stack filters open' : 'stack filters'} aria-label="Filters">
+    <aside className={open ? 'stack filters open' : 'stack filters'} aria-label={t('Filters')}>
       <button className="toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-        {open ? 'Hide filters' : 'Show filters'}
+        {open ? t('Hide filters') : t('Show filters')}
       </button>
       <div>
-        <strong>Genres</strong>
-        {[{ id: '', name: 'All books' }, ...(genres.data?.items ?? [])].map((g) => (
+        <strong>{t('Genres')}</strong>
+        {[{ id: '', name: t('All books') }, ...(genres.data?.items ?? [])].map((g) => (
           <button key={g.id} className="option" aria-pressed={(params.get('genre_id') ?? '') === g.id}
             onClick={() => update('genre_id', g.id)}>{g.name}</button>
         ))}
       </div>
       <div>
-        <strong>Price</strong>
+        <strong>{t('Price')}</strong>
         {RANGES.map(([label, min, max]) => (
           <button key={label} className="option"
             aria-pressed={(params.get('min_price') ?? '') === min && (params.get('max_price') ?? '') === max}
-            onClick={() => update({ min_price: min, max_price: max })}>{label}</button>
+            onClick={() => update({ min_price: min, max_price: max })}>{t(label)}</button>
         ))}
       </div>
-      {select('Author', 'author_id', authors)}
-      {select('Publisher', 'publisher_id', publishers)}
+      {select(t('Author'), 'author_id', authors)}
+      {select(t('Publisher'), 'publisher_id', publishers)}
       <form onSubmit={setPrice} key={`${params.get('min_price')}-${params.get('max_price')}`}>
-        <input name="min" type="number" min="0" placeholder="Min TL" aria-label="Minimum price" defaultValue={params.get('min_price') ?? ''} />
-        <input name="max" type="number" min="0" placeholder="Max TL" aria-label="Maximum price" defaultValue={params.get('max_price') ?? ''} />
-        <button>Apply price</button>
+        <input name="min" type="number" min="0" placeholder="Min TL" aria-label={t('Minimum price')} defaultValue={params.get('min_price') ?? ''} />
+        <input name="max" type="number" min="0" placeholder="Max TL" aria-label={t('Maximum price')} defaultValue={params.get('max_price') ?? ''} />
+        <button>{t('Apply price')}</button>
       </form>
       <label className="check">
         <input type="checkbox" checked={params.get('in_stock') === 'true'}
           onChange={(e) => update('in_stock', e.target.checked ? 'true' : '')} />
-        In stock only
+        {t('In stock only')}
       </label>
-      <button className="quiet" onClick={clear}>Clear filters</button>
+      <button className="quiet" onClick={clear}>{t('Clear filters')}</button>
     </aside>
   )
 }

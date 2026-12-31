@@ -1,3 +1,4 @@
+import { t } from '../i18n.js'
 import { Link, useSearchParams } from 'react-router'
 import { useApi } from '../api.js'
 import BookCard from '../BookCard.jsx'
@@ -23,25 +24,25 @@ export default function Books() {
 
   return (
     <>
-      <p className="crumbs"><Link to="/">Home</Link> / Books</p>
-      <h1>{params.get('q') ? `Results for “${params.get('q')}”` : 'Books'}</h1>
+      <p className="crumbs"><Link to="/">{t('Home')}</Link> / {t('Books')}</p>
+      <h1>{params.get('q') ? t('Results for “{x}”', params.get('q')) : t('Books')}</h1>
       <div className="shop">
         <Filters params={params} update={update} clear={() => setParams(params.get('q') ? { q: params.get('q') } : {})} />
         <div>
-      <p>{data && `${data.total} books`}</p>
+      <p>{data && t('{x} books', data.total)}</p>
       <div className="filters">
-        <select aria-label="Sort" value={params.get('sort') ?? 'newest'}
+        <select aria-label={t('Sort')} value={params.get('sort') ?? 'newest'}
           onChange={(e) => update('sort', e.target.value)}>
-          <option value="newest">Newest</option>
-          <option value="title_asc">Title A–Z</option>
-          <option value="price_asc">Price: low to high</option>
-          <option value="price_desc">Price: high to low</option>
+          <option value="newest">{t('Newest')}</option>
+          <option value="title_asc">{t('Title A–Z')}</option>
+          <option value="price_asc">{t('Price: low to high')}</option>
+          <option value="price_desc">{t('Price: high to low')}</option>
         </select>
       </div>
 
-      {loading && <p>Loading…</p>}
+      {loading && <p>{t('Loading…')}</p>}
       {error && <p role="alert">{error}</p>}
-      {data?.items.length === 0 && <p>No books found.</p>}
+      {data?.items.length === 0 && <p>{t('No books found.')}</p>}
 
       <ul className="grid">
         {data?.items.map((book) => <BookCard key={book.id} book={book} />)}

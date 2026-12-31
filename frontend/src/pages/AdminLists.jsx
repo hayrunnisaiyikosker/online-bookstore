@@ -1,3 +1,4 @@
+import { t } from '../i18n.js'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { send, useApi } from '../api.js'
@@ -29,15 +30,15 @@ function List({ resource, title }) {
       <h2>{title}</h2>
       {(error || message) && <p role="alert">{error || message}</p>}
       <form onSubmit={(e) => submit(e, 'POST', `/books/${resource}`)}>
-        <input name="name" required aria-label={`New name in ${title}`} />
-        <button>Add</button>
+        <input name="name" required aria-label={t('New name in {x}', title)} />
+        <button>{t('Add')}</button>
       </form>
       {data?.items.map((item) => (
         <form key={item.id + item.name} onSubmit={(e) => submit(e, 'PATCH', `/books/${resource}/${item.id}`)}>
           <input name="name" required defaultValue={item.name} aria-label={item.name} />
-          <button>Rename</button>
-          <button type="button" onClick={() => window.confirm(`Delete “${item.name}”?`) &&
-            run('DELETE', `/books/${resource}/${item.id}`)}>Delete</button>
+          <button>{t('Rename')}</button>
+          <button type="button" onClick={() => window.confirm(t('Delete “{x}”?', item.name)) &&
+            run('DELETE', `/books/${resource}/${item.id}`)}>{t('Delete')}</button>
         </form>
       ))}
     </section>
@@ -47,11 +48,11 @@ function List({ resource, title }) {
 export default function AdminLists() {
   return (
     <>
-      <Link to="/admin/books">← Catalog</Link>
-      <h1>Authors, genres, publishers</h1>
-      <List resource="authors" title="Authors" />
-      <List resource="genres" title="Genres" />
-      <List resource="publishers" title="Publishers" />
+      <Link to="/admin/books">{t('← Catalog')}</Link>
+      <h1>{t('Authors, genres, publishers')}</h1>
+      <List resource="authors" title={t('Authors')} />
+      <List resource="genres" title={t('Genres')} />
+      <List resource="publishers" title={t('Publishers')} />
     </>
   )
 }

@@ -1,3 +1,4 @@
+import { language, t } from './i18n.js'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import Home from './pages/Home.jsx'
@@ -15,6 +16,8 @@ import Orders from './pages/Orders.jsx'
 import OrderDetails from './pages/OrderDetails.jsx'
 import AdminOrders from './pages/AdminOrders.jsx'
 import './styles.css'
+
+document.documentElement.lang = language
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
@@ -35,7 +38,7 @@ createRoot(document.getElementById('root')).render(
         <Route path="/orders" element={<Orders />} />
         <Route path="/orders/:id" element={<OrderDetails />} />
         <Route path="/admin/orders" element={<AdminOrders />} />
-        <Route path="*" element={<p>Page not found.</p>} />
+        <Route path="*" element={<p>{t('Page not found.')}</p>} />
       </Routes>
     </main>
   </BrowserRouter>,

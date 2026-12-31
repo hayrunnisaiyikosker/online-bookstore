@@ -1,3 +1,4 @@
+import { t } from '../i18n.js'
 import { useState } from 'react'
 import { Navigate } from 'react-router'
 import { send, useApi } from '../api.js'
@@ -17,23 +18,23 @@ function ProfileForm() {
     try {
       await send('PUT', '/users/me', { fullName: body.fullName })
       saveUser({ fullName: body.fullName })
-      setMessage('Saved.')
+      setMessage(t('Saved.'))
     } catch (e) {
       setMessage(e.message)
     }
   }
 
-  if (loading) return <p>Loading…</p>
+  if (loading) return <p>{t('Loading…')}</p>
   if (error) return <p role="alert">{error}</p>
 
   return (
     <>
-      <h1>Profile</h1>
+      <h1>{t('Profile')}</h1>
       <form onSubmit={save} className="stack">
-        <label>Full name<input name="fullName" required defaultValue={data.user.fullName} /></label>
-        <label>Email<input type="email" readOnly value={data.user.email} /></label>
+        <label>{t('Full name')}<input name="fullName" required defaultValue={data.user.fullName} /></label>
+        <label>{t('Email')}<input type="email" readOnly value={data.user.email} /></label>
         {message && <p role="status">{message}</p>}
-        <button>Save</button>
+        <button>{t('Save')}</button>
       </form>
     </>
   )

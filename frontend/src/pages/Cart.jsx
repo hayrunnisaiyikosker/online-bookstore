@@ -1,3 +1,4 @@
+import { t } from '../i18n.js'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { send, useApi } from '../api.js'
@@ -35,36 +36,36 @@ export default function Cart() {
 
   return (
     <div className="panel">
-      <h1>My Cart</h1>
-      {loading && <p>Loading…</p>}
+      <h1>{t('My Cart')}</h1>
+      {loading && <p>{t('Loading…')}</p>}
       {(error || message) && <p role="alert">{error || message}</p>}
-      {data && !data.items.length && <p>Your cart is empty. <Link to="/books">Browse books</Link></p>}
+      {data && !data.items.length && <p>{t('Your cart is empty.')} <Link to="/books">{t('Browse books')}</Link></p>}
       {data?.items.length > 0 && (
         <>
           <div className="scroll">
             <table>
-              <thead><tr><th>Book</th><th>Price</th><th>Quantity</th><th>Total</th><th>Actions</th></tr></thead>
+              <thead><tr><th>{t('Book')}</th><th>{t('Price')}</th><th>{t('Quantity')}</th><th>{t('Total')}</th><th>{t('Actions')}</th></tr></thead>
               <tbody>
                 {data.items.map((item) => (
                   <tr key={item.book_id}>
                     <td><Link to={`/books/${item.book_id}`}>{item.title}</Link></td>
                     <td>{price(item.unit_price)}</td>
                     <td className="tags">
-                      <button aria-label={`One fewer of ${item.title}`} disabled={busy || item.quantity <= 1}
+                      <button aria-label={t('One fewer of {x}', item.title)} disabled={busy || item.quantity <= 1}
                         onClick={() => change('PUT', `/cart/items/${item.book_id}`, { quantity: item.quantity - 1 })}>−</button>
                       {item.quantity}
-                      <button aria-label={`One more of ${item.title}`} disabled={busy}
+                      <button aria-label={t('One more of {x}', item.title)} disabled={busy}
                         onClick={() => change('PUT', `/cart/items/${item.book_id}`, { quantity: item.quantity + 1 })}>+</button>
                     </td>
                     <td>{price(item.line_total)}</td>
-                    <td><button disabled={busy} onClick={() => change('DELETE', `/cart/items/${item.book_id}`)}>Remove</button></td>
+                    <td><button disabled={busy} onClick={() => change('DELETE', `/cart/items/${item.book_id}`)}>{t('Remove')}</button></td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p><strong>Total: {price(data.total)}</strong></p>
-          <button disabled={busy} onClick={checkout}>Place order</button>
+          <button disabled={busy} onClick={checkout}>{t('Place order')}</button>
         </>
       )}
     </div>

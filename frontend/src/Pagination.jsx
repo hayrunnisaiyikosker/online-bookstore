@@ -1,3 +1,4 @@
+import { t } from './i18n.js'
 export default function Pagination({ page, total, onChange }) {
   if (total <= 1) return null
   const numbers = Array.from({ length: total }, (_, i) => i + 1)
@@ -9,8 +10,8 @@ export default function Pagination({ page, total, onChange }) {
   }
 
   return (
-    <nav className="pager" aria-label="Pages">
-      <button disabled={page <= 1} onClick={() => go(page - 1)}>Previous</button>
+    <nav className="pager" aria-label={t('Pages')}>
+      <button disabled={page <= 1} onClick={() => go(page - 1)}>{t('Previous')}</button>
       {numbers.map((n, i) => (
         <span key={n}>
           {i > 0 && n - numbers[i - 1] > 1 && '… '}
@@ -18,7 +19,7 @@ export default function Pagination({ page, total, onChange }) {
             aria-current={n === page ? 'page' : undefined} onClick={() => go(n)}>{n}</button>
         </span>
       ))}
-      <button disabled={page >= total} onClick={() => go(page + 1)}>Next</button>
+      <button disabled={page >= total} onClick={() => go(page + 1)}>{t('Next')}</button>
     </nav>
   )
 }

@@ -1,3 +1,4 @@
+import { t } from './i18n.js'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { send, useApi } from './api.js'
@@ -31,24 +32,24 @@ export default function Reviews({ bookId }) {
 
   return (
     <section className="reviews">
-      <h2>Reviews</h2>
+      <h2>{t('Reviews')}</h2>
       {user ? (
         <form onSubmit={submit} className="stack">
-          <label>Rating
+          <label>{t('Rating')}
             <select name="rating" defaultValue="5">
               {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{stars(n)}</option>)}
             </select>
           </label>
-          <label>Your review<textarea name="comment" required minLength={3} maxLength={1000} rows="3" /></label>
+          <label>{t('Your review')}<textarea name="comment" required minLength={3} maxLength={1000} rows="3" /></label>
           {message && <p role="alert">{message}</p>}
-          <button>Post review</button>
+          <button>{t('Post review')}</button>
         </form>
-      ) : <p><Link to="/login">Log in</Link> to write a review.</p>}
+      ) : <p><Link to="/login">{t('Log in')}</Link> {t('to write a review.')}</p>}
       {error && <p role="alert">{error}</p>}
-      {data?.length === 0 && <p>No reviews yet.</p>}
+      {data?.length === 0 && <p>{t('No reviews yet.')}</p>}
       {data?.map((review) => (
         <article key={review.id}>
-          <p><strong>{review.author_name}</strong> <span aria-label={`${review.rating} out of 5`}>{stars(review.rating)}</span></p>
+          <p><strong>{review.author_name}</strong> <span aria-label={t('{x} out of 5', review.rating)}>{stars(review.rating)}</span></p>
           <p>{review.comment}</p>
         </article>
       ))}

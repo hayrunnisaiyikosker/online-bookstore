@@ -1,3 +1,4 @@
+import { t } from './i18n.js'
 // Books without a cover image get an original one drawn from their title.
 const COLORS = [
   ['#2f4a3a', '#d9c9a3'], ['#9c4a2f', '#f2dcc2'], ['#263d5a', '#c9d6e3'],
@@ -14,7 +15,7 @@ const MOTIFS = [
 
 export default function Cover({ book }) {
   if (book.cover_url) {
-    return <img className="cover" src={book.cover_url} alt={`Cover of ${book.title}`} />
+    return <img className="cover" src={book.cover_url} alt={t('Cover of {x}', book.title)} />
   }
   const seed = [...book.title].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) >>> 0, 0)
   const [background, ink] = COLORS[seed % COLORS.length]

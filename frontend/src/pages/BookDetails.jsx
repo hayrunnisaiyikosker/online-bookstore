@@ -1,3 +1,4 @@
+import { t } from '../i18n.js'
 import { Link, useParams } from 'react-router'
 import { useApi } from '../api.js'
 import { price } from '../format.js'
@@ -10,7 +11,7 @@ export default function BookDetails() {
   const { id } = useParams()
   const { data: book, error, loading } = useApi(`/books/${encodeURIComponent(id)}`)
 
-  if (loading) return <p>Loading…</p>
+  if (loading) return <p>{t('Loading…')}</p>
   if (error) return <p role="alert">{error}</p>
 
   return (
@@ -18,10 +19,10 @@ export default function BookDetails() {
     <article className="details">
       <Cover book={book} />
       <div>
-        <Link to="/books">← All books</Link>
+        <Link to="/books">{t('← All books')}</Link>
         <h1>{book.title}</h1>
         <p>{book.authors.map((a) => a.name).join(', ')}</p>
-        <p><strong>{price(book.price)}</strong> · {book.in_stock ? 'In stock' : 'Out of stock'}</p>
+        <p><strong>{price(book.price)}</strong> · {book.in_stock ? t('In stock') : t('Out of stock')}</p>
         <AddToCart key={book.id} book={book} />
         <FavoriteButton id={book.id} />
         <p>{book.description}</p>

@@ -5,13 +5,14 @@ SFWE415 microservices project. This branch holds the **Book Catalog Service**
 Order Service are built by other team members.
 
 ## Features
-- Browse, search, filter, sort and paginate books; book details
-- Reviews (login required), favorites (stored in the browser)
+- Browse, search, filter, sort and paginate books; book details and reviews
+- Favorites (stored in the browser), English or Turkish interface
 - Login, registration and profile screens
-- Admin catalog: books, authors, genres, publishers
-- Stock reduce/restore endpoints for the Order Service
+- Cart, checkout, test payment and order history (the Order Service provides the data)
+- Admin: books, cover upload, stock, authors, genres, publishers, orders
+- Stock reduce/restore endpoints for the Order Service; Docker setup for the Catalog Service
 
-Not yet included: cart, checkout, orders, Turkish interface, Docker files.
+See [docs/catalog-service.md](docs/catalog-service.md) for the architecture, API and database.
 
 ## Run locally
 Needs Python 3.13, Node.js 24 and PostgreSQL. Database setup, tests and API routes are in
@@ -27,11 +28,16 @@ Needs Python 3.13, Node.js 24 and PostgreSQL. Database setup, tests and API rout
     npm install
     npm run dev:demo           # http://localhost:5173
 
-`dev:demo` imitates login and the gateway on your computer only
-(admin: `admin@demo.local` / `Admin1234`). Use `npm run dev` with the real gateway
-(`BOOKNEST_GATEWAY_URL`, default `http://127.0.0.1:8080`).
+Run the frontend in one of these modes:
+
+| Command | Use |
+|---|---|
+| `npm run dev:demo` | No other services: login and orders are imitated (admin `admin@demo.local` / `Admin1234`) |
+| `npm run dev:gateway` | All `/api` requests go to the API Gateway on port 8080 |
+
+`npm test` runs the frontend tests; `python -m pytest` in `services/catalog` runs the service tests.
 
 ## Limits
-- Form checks in the browser are for convenience; the User Service must validate again.
+- Demo orders are temporary; their data formats are not yet confirmed with the Order Service.
+- Error messages sent by the services, and book data, are not translated.
 - The review author name is sent by the browser.
-- Cover images are linked from Open Library for demonstration.
