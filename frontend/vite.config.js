@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import demoAuth, { demoHeaders } from './demo-auth.js'
 
 // Local development: /api goes to the Catalog Service.
 // Later, point the target at the API Gateway.
@@ -10,12 +11,15 @@ const devAdmin = process.env.npm_lifecycle_event === 'dev:admin'
 // Login and profile are served by the API Gateway.
 const gateway = process.env.BOOKNEST_GATEWAY_URL ?? 'http://127.0.0.1:8080'
 
+const demo = process.env.npm_lifecycle_event === 'dev:demo'
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), demo && demoAuth()],
   server: { proxy: {
       '/api/auth': gateway,
       '/api/users': gateway,
       '/api': { target: 'http://127.0.0.1:8000', headers: devAdmin ? { 'X-User-Id': 'dev', 'X-User-Role': 'admin' } : {},
+        configure: demo ? demoHeaders : undefined,
         rewrite: (path) => path.replace(/^\/api/, '') },
     } },
 })

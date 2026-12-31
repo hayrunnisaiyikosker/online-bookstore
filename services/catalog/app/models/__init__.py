@@ -4,4 +4,6 @@ from app.models.catalog import Author, Book, BookAuthor, Genre, Publisher, book_
 
 from app.models.stock import StockOperation, StockOperationItem
 
-__all__ = ["StockOperation", "StockOperationItem", "Author", "Book", "BookAuthor", "Genre", "Publisher", "book_genres"]
+from app.models.review import Review
+
+__all__ = ["Review", "StockOperation", "StockOperationItem", "Author", "Book", "BookAuthor", "Genre", "Publisher", "book_genres"]

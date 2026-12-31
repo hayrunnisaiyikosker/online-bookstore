@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router'
 import { useApi } from '../api.js'
 import { price } from '../format.js'
 import FavoriteButton from '../FavoriteButton.jsx'
+import Reviews from '../Reviews.jsx'
 import Cover from '../Cover.jsx'
 
 export default function BookDetails() {
@@ -12,6 +13,7 @@ export default function BookDetails() {
   if (error) return <p role="alert">{error}</p>
 
   return (
+    <>
     <article className="details">
       <Cover book={book} />
       <div>
@@ -27,5 +29,7 @@ export default function BookDetails() {
         </p>
       </div>
     </article>
+    <Reviews key={id} bookId={book.id} />
+    </>
   )
 }
