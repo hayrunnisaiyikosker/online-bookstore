@@ -18,7 +18,7 @@ export default defineConfig({
   server: { proxy: {
       '/api/auth': gateway,
       '/api/users': gateway,
-      '/api': { target: 'http://127.0.0.1:8000', headers: devAdmin ? { 'X-User-Id': 'dev', 'X-User-Role': 'admin' } : {},
+      '/api': { target: 'http://127.0.0.1:8000', headers: devAdmin ? { 'X-User-Id': 'dev', 'X-User-Role': 'ADMIN' } : {},
         configure: demo ? demoHeaders : undefined,
         rewrite: (path) => path.replace(/^\/api/, '') },
     } },

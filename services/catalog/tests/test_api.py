@@ -8,7 +8,7 @@ from sqlalchemy import text
 
 from app.main import create_app
 
-ADMIN = {"X-User-Id": "1", "X-User-Role": "admin"}
+ADMIN = {"X-User-Id": "1", "X-User-Role": "ADMIN"}
 API = ""
 
 

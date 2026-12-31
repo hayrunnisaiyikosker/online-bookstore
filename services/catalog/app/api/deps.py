@@ -13,7 +13,7 @@ PageNumber = Annotated[int, Query(ge=1, le=100_000)]
 PageSize = Annotated[int, Query(ge=1, le=100)]
 
 # To be confirmed with the API Gateway owner.
-ADMIN_ROLE = "admin"
+ADMIN_ROLE = "ADMIN"
 
 
 def require_admin(

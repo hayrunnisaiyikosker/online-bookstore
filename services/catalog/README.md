@@ -52,7 +52,7 @@ Load `.env` as shown above, then set the test database name (PowerShell):
 ## API
 
 - Public: `GET /books`, `GET /books/{id}`, `GET /books/genres|authors|publishers`
-- Admin (`X-User-Id` and `X-User-Role: admin`): `POST /books`, `PATCH|DELETE /books/{id}`,
+- Admin (`X-User-Id` and `X-User-Role: ADMIN`): `POST /books`, `PATCH|DELETE /books/{id}`,
   `GET /books/admin[/{id}]`, and writes under `/books/genres|authors|publishers`
 - Internal, blocked by the gateway: `POST /books/stock/reduce`, `POST /books/stock/restore`
 

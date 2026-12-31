@@ -3,7 +3,7 @@
 import { randomUUID } from 'node:crypto'
 
 const users = new Map([['admin@demo.local',
-  { id: 'demo-admin', fullName: 'Demo Admin', email: 'admin@demo.local', password: 'Admin1234', role: 'admin' }]])
+  { id: 'demo-admin', fullName: 'Demo Admin', email: 'admin@demo.local', password: 'Admin1234', role: 'ADMIN' }]])
 const sessions = new Map()
 const publicUser = ({ password, ...user }) => user
 const userFor = (req) => sessions.get(req.headers.authorization?.slice(7))
