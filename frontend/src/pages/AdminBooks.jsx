@@ -21,6 +21,19 @@ export default function AdminBooks() {
     }
   }
 
+  async function saveStock(event, book) {
+    event.preventDefault()
+    const stock = Number(new FormData(event.currentTarget).get('stock'))
+    try {
+      await send('PATCH', `/books/${book.id}`,
+        { stock_quantity: stock, expected_stock_quantity: book.stock_quantity })
+      setMessage('')
+    } catch (e) {
+      setMessage(e.message)
+    }
+    setVersion((v) => v + 1)
+  }
+
   return (
     <>
       <h1>Catalog</h1>
@@ -36,7 +49,13 @@ export default function AdminBooks() {
                 <tr key={book.id}>
                   <td>{book.title}</td>
                   <td>{price(book.price)}</td>
-                  <td>{book.stock_quantity}</td>
+                  <td>
+                    <form key={book.stock_quantity} className="tags" onSubmit={(e) => saveStock(e, book)}>
+                      <input name="stock" type="number" min="0" max="1000000" required
+                        defaultValue={book.stock_quantity} aria-label={`Stock of ${book.title}`} />
+                      <button>Update</button>
+                    </form>
+                  </td>
                   <td>{book.is_active ? 'Active' : 'Removed'}</td>
                   <td className="tags">
                     <Link to={`/admin/books/${book.id}`}>Edit</Link>

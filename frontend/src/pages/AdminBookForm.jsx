@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
-import { send, useApi } from '../api.js'
+import { send, uploadCover, useApi } from '../api.js'
 
 export default function AdminBookForm() {
   const { id } = useParams()
@@ -53,6 +53,8 @@ function Fields({ book, authors, genres, publishers }) {
 
     setSaving(true)
     try {
+      const file = form.get('cover_file')
+      if (file.size) body.cover_url = await uploadCover(file)
       await send(book ? 'PATCH' : 'POST', book ? `/books/${book.id}` : '/books', body)
       navigate('/admin/books')
     } catch (e) {
@@ -94,7 +96,10 @@ function Fields({ book, authors, genres, publishers }) {
         </label>
         {input('Year', 'publication_year', { type: 'number', min: 1, max: 2100 })}
         {input('ISBN', 'isbn')}
-        {input('Cover image URL', 'cover_url', { type: 'url' })}
+        <label>Cover photo (JPEG, PNG or WebP, max 2 MB)
+          <input type="file" name="cover_file" accept="image/jpeg,image/png,image/webp" />
+        </label>
+        {input('Or cover image URL', 'cover_url')}
         <label>Description<textarea name="description" rows="5" defaultValue={book?.description ?? ''} /></label>
         {message && <p role="alert">{message}</p>}
         <button disabled={saving}>{saving ? 'Saving…' : 'Save'}</button>

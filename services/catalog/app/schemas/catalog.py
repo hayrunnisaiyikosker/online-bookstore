@@ -1,5 +1,6 @@
 """Request and response shapes for the catalog API."""
 
+import re
 import uuid
 from datetime import datetime
 from decimal import Decimal
@@ -38,6 +39,13 @@ def _no_duplicates(values: list[uuid.UUID]) -> list[uuid.UUID]:
     return values
 
 
+UPLOADED_COVER = re.compile(r"/api/books/covers/[0-9a-f-]{36}")
+
+
+def _cover_url(value: str) -> str:
+    return value if UPLOADED_COVER.fullmatch(value) else _http_url(value)
+
+
 Title = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
 ShortName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
@@ -48,7 +56,7 @@ Isbn = Annotated[
 Price = Annotated[Decimal, Field(ge=0, max_digits=10, decimal_places=2)]
 Stock = Annotated[int, Field(ge=0, le=1_000_000)]
 Year = Annotated[int, Field(ge=1, le=2100)]
-CoverUrl = Annotated[str, Field(max_length=2000), AfterValidator(_http_url)]
+CoverUrl = Annotated[str, Field(max_length=2000), AfterValidator(_cover_url)]
 AuthorIds = Annotated[list[uuid.UUID], Field(min_length=1), AfterValidator(_no_duplicates)]
 GenreIds = Annotated[list[uuid.UUID], AfterValidator(_no_duplicates)]
 

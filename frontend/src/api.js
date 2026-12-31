@@ -26,6 +26,17 @@ export function useApi(path) {
   return state.path === path ? state : { loading: true }
 }
 
+export async function uploadCover(file) {
+  const response = await request('/books/covers', {
+    method: 'POST',
+    headers: { 'Content-Type': file.type },
+    body: file,
+  })
+  const result = await response.json().catch(() => null)
+  if (!response.ok) throw new Error(result?.error?.message ?? 'Upload failed.')
+  return result.cover_url
+}
+
 export async function send(method, path, body) {
   const response = await request(path, {
     method,

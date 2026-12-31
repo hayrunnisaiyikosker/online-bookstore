@@ -61,3 +61,7 @@ aside .toggle { display:none; }
 @media (max-width:45rem) { aside .toggle { display:block; } aside:not(.open) > :not(.toggle) { display:none; } }
 .reviews { max-width:40rem; margin-top:2rem; border-top:1px solid var(--line); }
 .reviews article { border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+
+td input[name="stock"] {
+  width: 6rem;
+}
