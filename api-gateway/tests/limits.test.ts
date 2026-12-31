@@ -1,8 +1,10 @@
 import http from "node:http";
 import type { AddressInfo } from "node:net";
+import jwt from "jsonwebtoken";
 import request from "supertest";
 import { createApp } from "../src/app";
 
+const jwtSecret = "test-secret-that-is-long-enough-1234";
 let service: http.Server;
 let app: ReturnType<typeof createApp>;
 
@@ -27,7 +29,7 @@ beforeEach(() => {
     catalogServiceUrl: url,
     orderServiceUrl: url,
     frontendUrl: "http://localhost:5173",
-    jwtSecret: "test-secret-that-is-long-enough-1234",
+    jwtSecret,
   });
 });
 
@@ -83,6 +85,22 @@ describe("request checks", () => {
 
   test("refuses data that is not JSON", async () => {
     expect((await post("text/plain", "hello")).status).toBe(415);
+  });
+
+  test("accepts book covers of up to 2 MB, but only images", async () => {
+    const token = jwt.sign({ role: "ADMIN" }, jwtSecret, { subject: "user-1" });
+    const upload = (type: string, size: number) =>
+      request(app)
+        .post("/api/books/covers")
+        .set("Authorization", `Bearer ${token}`)
+        .set("Content-Type", type)
+        .send(Buffer.alloc(size));
+    const twoMegabytes = 2 * 1024 * 1024;
+    const res = await upload("image/png", twoMegabytes);
+    expect(res.status).toBe(200);
+    expect(res.body.received).toBe(twoMegabytes);
+    expect((await upload("image/png", twoMegabytes + 1)).status).toBe(413);
+    expect((await upload("text/html", 10)).status).toBe(415);
   });
 
   test("refuses data of unknown size", async () => {

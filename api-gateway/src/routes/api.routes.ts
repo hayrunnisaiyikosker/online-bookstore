@@ -30,6 +30,8 @@ export function apiRoutes(options: ApiOptions) {
   router.use("/auth", userService);
   router.use("/users", loggedIn, userService);
 
+  // Books: everyone can look, only administrators can change them.
+  // Stock is changed by the Order Service directly, never from outside.
   // /books/admin shows inactive books and stock counts, so it is not public.
   const adminBooks = Router().use(adminOnly, catalogService);
   router.use("/books/:section", (req, res, next) => {
@@ -39,12 +41,19 @@ export function apiRoutes(options: ApiOptions) {
     else next();
   });
   router.get("/books{/*path}", catalogService);
+  router.post("/books/:id/reviews", loggedIn, catalogService);
   router.use("/books", adminOnly, catalogService);
 
-  // Cart and orders: customers buy, administrators update orders.
+  // Cart and orders: customers buy and pay, administrators update orders.
   router.use("/cart", customerOnly, orderService);
+  const adminOrders = Router().use(adminOnly, orderService);
+  router.use("/orders/:section", (req, res, next) => {
+    if (req.params.section.toLowerCase() === "admin") adminOrders(req, res, next);
+    else next();
+  });
   router.get("/orders{/*path}", loggedIn, orderService);
   router.post("/orders", customerOnly, orderService);
+  router.post("/orders/:id/pay", customerOnly, orderService);
   router.use("/orders", adminOnly, orderService);
 
   return router;

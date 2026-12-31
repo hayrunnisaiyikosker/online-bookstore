@@ -165,13 +165,20 @@ describe("who may do what", () => {
     ["get", "/api/books/%61dmin", 401, 403, 200],
     ["post", "/api/books/stock/reduce", 404, 404, 404],
     ["post", "/api/books/%73tock/reduce", 404, 404, 404],
+    ["get", "/api/books/5/reviews", 200, 200, 200],
+    ["post", "/api/books/5/reviews", 401, 200, 200],
+    ["post", "/api/books/covers", 401, 403, 200],
+    ["post", "/api/books/genres", 401, 403, 200],
     ["get", "/api/users/me", 401, 200, 200],
     ["get", "/api/cart", 401, 200, 403],
     ["post", "/api/cart/items", 401, 200, 403],
     ["get", "/api/orders", 401, 200, 200],
     ["get", "/api/orders/7", 401, 200, 200],
     ["post", "/api/orders", 401, 200, 403],
-    ["patch", "/api/orders/7", 401, 403, 200],
+    ["post", "/api/orders/7/pay", 401, 200, 403],
+    ["get", "/api/orders/admin", 401, 403, 200],
+    ["get", "/api/orders/%61dmin", 401, 403, 200],
+    ["patch", "/api/orders/7/status", 401, 403, 200],
   ];
 
   test.each(rules)("%s %s: %i, %i, %i", async (method, path, visitor, customer, admin) => {

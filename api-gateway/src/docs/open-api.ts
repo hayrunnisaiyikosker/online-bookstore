@@ -158,13 +158,21 @@ export const openapi = {
     },
     "/api/books/{id}": {
       get: forwarded("Books", "See one book (everyone)", { params: [id] }),
-      put: forwarded("Books", "Change a book (administrator)", {
+      patch: forwarded("Books", "Change a book (administrator)", {
         access: wrongRole,
         body: true,
         params: [id],
       }),
       delete: forwarded("Books", "Delete a book (administrator)", {
         access: wrongRole,
+        params: [id],
+      }),
+    },
+    "/api/books/{id}/reviews": {
+      get: forwarded("Books", "See a book's reviews (everyone)", { params: [id] }),
+      post: forwarded("Books", "Write a review (logged in)", {
+        access: notLoggedIn,
+        body: true,
         params: [id],
       }),
     },
@@ -177,19 +185,31 @@ export const openapi = {
       get: forwarded("Cart", "See your cart (customer)", { access: wrongRole }),
     },
     "/api/orders": {
-      get: forwarded("Orders", "See orders (customer: own, administrator: all)", {
+      get: forwarded("Orders", "See your orders", {
         access: notLoggedIn,
       }),
       post: forwarded("Orders", "Check out (customer)", { access: wrongRole, body: true }),
     },
-    "/api/orders/{id}": {
-      get: forwarded("Orders", "See one order (customer: own, administrator: all)", {
-        access: notLoggedIn,
+    "/api/orders/admin": {
+      get: forwarded("Orders", "See everyone's orders (administrator)", { access: wrongRole }),
+    },
+    "/api/orders/{id}/pay": {
+      post: forwarded("Orders", "Pay for your order in test mode (customer)", {
+        access: wrongRole,
+        body: true,
         params: [id],
       }),
+    },
+    "/api/orders/{id}/status": {
       patch: forwarded("Orders", "Change an order's status (administrator)", {
         access: wrongRole,
         body: true,
+        params: [id],
+      }),
+    },
+    "/api/orders/{id}": {
+      get: forwarded("Orders", "See one order", {
+        access: notLoggedIn,
         params: [id],
       }),
     },
