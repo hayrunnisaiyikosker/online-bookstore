@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import demoAuth, { demoHeaders } from './demo-auth.js'
+import demoOrders from './demo-orders.js'
 
 // Local development: /api goes to the Catalog Service.
 // Later, point the target at the API Gateway.
@@ -17,7 +18,7 @@ const viaGateway = process.env.npm_lifecycle_event === 'dev:gateway'
 const demo = process.env.npm_lifecycle_event === 'dev:demo'
 
 export default defineConfig({
-  plugins: [react(), demo && demoAuth()],
+  plugins: [react(), demo && demoAuth(), demo && demoOrders()],
   server: { proxy: viaGateway ? { '/api': gateway } : {
       '/api/auth': gateway,
       '/api/users': gateway,

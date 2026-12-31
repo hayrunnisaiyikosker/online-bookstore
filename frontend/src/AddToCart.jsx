@@ -1,0 +1,26 @@
+import { useState } from 'react'
+import { Link } from 'react-router'
+import { send } from './api.js'
+import { getUser } from './session.js'
+
+export default function AddToCart({ book }) {
+  const [message, setMessage] = useState('')
+
+  if (!book.in_stock) return null
+  if (!getUser()) return <p><Link to="/login">Log in to buy this book</Link></p>
+
+  async function add() {
+    try {
+      await send('POST', '/cart/items', { book_id: book.id, quantity: 1 })
+      setMessage('Added to your cart.')
+    } catch (e) {
+      setMessage(e.message)
+    }
+  }
+
+  return (
+    <p>
+      <button onClick={add}>Add to cart</button> <span role="status">{message}</span>
+    </p>
+  )
+}

@@ -37,7 +37,7 @@ export default function AdminBooks() {
   return (
     <>
       <h1>Catalog</h1>
-      <p className="tags"><Link to="/admin/books/new">Add book</Link><Link to="/admin/lists">Authors, genres, publishers</Link></p>
+      <p className="tags"><Link to="/admin/books/new">Add book</Link><Link to="/admin/lists">Authors, genres, publishers</Link><Link to="/admin/orders">Orders</Link></p>
       {loading && <p>Loading…</p>}
       {(error || message) && <p role="alert">{error || message}</p>}
       {data && (

@@ -10,6 +10,10 @@ import AdminLists from './pages/AdminLists.jsx'
 import { Login, Register } from './pages/Auth.jsx'
 import Profile from './pages/Profile.jsx'
 import Favorites from './pages/Favorites.jsx'
+import Cart from './pages/Cart.jsx'
+import Orders from './pages/Orders.jsx'
+import OrderDetails from './pages/OrderDetails.jsx'
+import AdminOrders from './pages/AdminOrders.jsx'
 import './styles.css'
 
 createRoot(document.getElementById('root')).render(
@@ -27,6 +31,10 @@ createRoot(document.getElementById('root')).render(
         <Route path="/register" element={<Register />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/favorites" element={<Favorites />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/orders" element={<Orders />} />
+        <Route path="/orders/:id" element={<OrderDetails />} />
+        <Route path="/admin/orders" element={<AdminOrders />} />
         <Route path="*" element={<p>Page not found.</p>} />
       </Routes>
     </main>
