@@ -7,7 +7,8 @@ import { getUser } from './session.js'
 export default function AddToCart({ book }) {
   const [message, setMessage] = useState('')
 
-  if (!book.in_stock) return null
+  // Only customers can buy; the gateway refuses administrators.
+  if (!book.in_stock || getUser()?.role === 'ADMIN') return null
   if (!getUser()) return <p><Link to="/login">Log in to buy this book</Link></p>
 
   async function add() {

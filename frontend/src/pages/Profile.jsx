@@ -15,8 +15,8 @@ function ProfileForm() {
     event.preventDefault()
     const body = Object.fromEntries(new FormData(event.currentTarget))
     try {
-      await send('PUT', '/users/me', body)
-      saveUser(body)
+      await send('PUT', '/users/me', { fullName: body.fullName })
+      saveUser({ fullName: body.fullName })
       setMessage('Saved.')
     } catch (e) {
       setMessage(e.message)
@@ -30,8 +30,8 @@ function ProfileForm() {
     <>
       <h1>Profile</h1>
       <form onSubmit={save} className="stack">
-        <label>Full name<input name="fullName" required defaultValue={data.fullName} /></label>
-        <label>Email<input name="email" type="email" required defaultValue={data.email} /></label>
+        <label>Full name<input name="fullName" required defaultValue={data.user.fullName} /></label>
+        <label>Email<input type="email" readOnly value={data.user.email} /></label>
         {message && <p role="status">{message}</p>}
         <button>Save</button>
       </form>

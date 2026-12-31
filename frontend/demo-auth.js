@@ -42,7 +42,7 @@ export default function demoAuth() {
         if (route === 'POST /api/auth/register') {
           if (users.has(email)) return fail(409, 'This email is already registered.')
           if (!email || String(body.password).length < 8) return fail(422, 'Check the form.')
-          users.set(email, { id: randomUUID(), fullName: body.fullName, email, password: body.password, role: 'customer' })
+          users.set(email, { id: randomUUID(), fullName: body.fullName, email, password: body.password, role: 'CUSTOMER' })
           return reply(201, {})
         }
         if (route === 'POST /api/auth/login') {
@@ -55,7 +55,7 @@ export default function demoAuth() {
         const user = userFor(req)
         if (!user) return fail(401, 'Please log in.')
         if (req.method === 'PUT') user.fullName = String(body.fullName)
-        return reply(200, publicUser(user))
+        return reply(200, { user: publicUser(user) })
       })
     },
   }

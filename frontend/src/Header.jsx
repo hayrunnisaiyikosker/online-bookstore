@@ -31,8 +31,8 @@ export default function Header() {
         <Link to="/books"><Icon name="book" />Books</Link>
         <Link to="/favorites"><Icon name="heart" />Favorites{favorites.length > 0 && ` (${favorites.length})`}</Link>
         {user?.role?.toLowerCase() === 'admin' && <Link to="/admin/books"><Icon name="admin" />Admin</Link>}
-        {user && <Link to="/cart"><Icon name="cart" />My Cart</Link>}
-        {user && <Link to="/orders"><Icon name="orders" />My Orders</Link>}
+        {user && user.role !== 'ADMIN' && <Link to="/cart"><Icon name="cart" />My Cart</Link>}
+        {user && user.role !== 'ADMIN' && <Link to="/orders"><Icon name="orders" />My Orders</Link>}
         {user ? (
           <>
             <Link to="/profile"><Icon name="user" />{user.fullName}</Link>

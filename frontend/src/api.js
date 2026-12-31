@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 
 import { request } from './session.js'
 
+// The catalog sends {"error": {"message"}}; the gateway and User Service send {"error": "text"}.
+const errorText = (body) => (typeof body?.error === 'string' ? body.error : body?.error?.message)
+
 export function useApi(path) {
   const [state, setState] = useState({ path, loading: true })
 
@@ -12,7 +15,7 @@ export function useApi(path) {
       .then(async (response) => {
         const body = await response.json().catch(() => null)
         if (!response.ok || !body) {
-          throw new Error(body?.error?.message ?? 'The catalog is unavailable.')
+          throw new Error(errorText(body) ?? 'The catalog is unavailable.')
         }
         setState({ path, data: body })
       })
@@ -27,13 +30,19 @@ export function useApi(path) {
 }
 
 export async function uploadCover(file) {
+  if (file.size > 2 * 1024 * 1024) {
+    throw new Error('This photo is too big. Please choose one that is 2 MB or smaller.')
+  }
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    throw new Error('Please choose a JPEG, PNG or WebP photo.')
+  }
   const response = await request('/books/covers', {
     method: 'POST',
     headers: { 'Content-Type': file.type },
     body: file,
   })
   const result = await response.json().catch(() => null)
-  if (!response.ok) throw new Error(result?.error?.message ?? 'Upload failed.')
+  if (!response.ok) throw new Error(errorText(result) ?? 'Upload failed.')
   return result.cover_url
 }
 
@@ -50,7 +59,7 @@ export async function send(method, path, body) {
     const fields = error?.details
       ?.filter((d) => d.location)
       .map((d) => `${d.location.at(-1)}: ${d.message}`)
-    throw new Error(fields?.length ? fields.join('; ') : (error?.message ?? 'Request failed.'))
+    throw new Error(fields?.length ? fields.join('; ') : (errorText(result) ?? error?.message ?? 'Request failed.'))
   }
   return result
 }
