@@ -64,3 +64,10 @@ test('keeps the session up to date', () => {
 test('writes order statuses in plain words', () => {
   assert.equal(statusLabel('PENDING_PAYMENT'), 'Pending payment')
 })
+
+test('explains a service that does not respond', async () => {
+  globalThis.fetch = async () => {
+    throw new DOMException('timed out', 'TimeoutError')
+  }
+  await assert.rejects(send('GET', '/cart'), /not responding/)
+})
