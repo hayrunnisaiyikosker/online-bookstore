@@ -19,7 +19,7 @@ export default function AdminOrders() {
   }
 
   return (
-    <>
+    <div className="panel">
       <h1>Orders</h1>
       {loading && <p>Loading…</p>}
       {(error || message) && <p role="alert">{error || message}</p>}
@@ -46,6 +46,6 @@ export default function AdminOrders() {
           </table>
         </div>
       )}
-    </>
+    </div>
   )
 }

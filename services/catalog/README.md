@@ -61,3 +61,14 @@ The service must not be reachable directly by clients.
 Sample data for local development:
 
     python -m scripts.seed
+
+## Docker
+
+With `.env` filled in, run from `services/catalog/`:
+
+    docker compose up --build -d
+    docker compose exec catalog python -m scripts.seed
+    docker compose down          # add -v to delete the data
+
+Migrations run when the container starts. Locally the service is on port 8000;
+the shared team file includes only `compose.yaml`, which publishes no port.

@@ -7,8 +7,8 @@ export default function Orders() {
   const { data, error, loading } = useApi('/orders')
 
   return (
-    <>
-      <h1>Your orders</h1>
+    <div className="panel">
+      <h1>My Orders</h1>
       {loading && <p>Loading…</p>}
       {error && <p role="alert">{error}</p>}
       {data && !data.items.length && <p>You have no orders yet.</p>}
@@ -18,6 +18,6 @@ export default function Orders() {
           {' · '}{price(order.total)} · {statusLabel(order.status)}
         </p>
       ))}
-    </>
+    </div>
   )
 }

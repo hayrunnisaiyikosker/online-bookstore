@@ -1,6 +1,6 @@
 // Temporary stand-in for the Order Service, used only by "npm run dev:demo".
 // The response shapes are provisional until the real API is shared.
-// Data is kept in memory, and book stock is not changed.
+// Orders are kept in memory. Stock is reduced and restored in the Catalog Service.
 import { randomUUID } from 'node:crypto'
 import { userFor } from './demo-auth.js'
 
@@ -14,6 +14,17 @@ async function findBook(id) {
   const response = await fetch(`${CATALOG}/books/${encodeURIComponent(id)}`)
   return response.ok ? response.json() : null
 }
+
+async function changeStock(kind, body) {
+  const response = await fetch(`${CATALOG}/books/stock/${kind}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  return response.status
+}
+
+const CLOSED = ['PAYMENT_FAILED', 'CANCELLED']
 
 async function cartView(cart) {
   const items = []
@@ -60,6 +71,10 @@ async function handle(method, path, body, user) {
       id: randomUUID(), user_id: user.id, customer_email: user.email,
       status: 'PENDING_PAYMENT', created_at: new Date().toISOString(), ...view,
     }
+    const items = view.items.map(({ book_id, quantity }) => ({ book_id, quantity }))
+    const stock = await changeStock('reduce', { order_ref: order.id, items })
+    if (stock === 409) return [409, 'Not enough stock. Lower the quantity and try again.']
+    if (stock >= 400) return [502, 'Stock could not be updated.']
     orders.unshift(order)
     cart.clear()
     return [201, order]
@@ -68,10 +83,19 @@ async function handle(method, path, body, user) {
   if (!order) return [404, 'Order not found.']
   if (method === 'POST' && action === 'pay') {
     if (order.status !== 'PENDING_PAYMENT') return [409, 'This order cannot be paid.']
-    order.status = body.result === 'success' ? 'PAID' : 'PAYMENT_FAILED'
+    const status = body.result === 'success' ? 'PAID' : 'PAYMENT_FAILED'
+    if (status === 'PAYMENT_FAILED' && (await changeStock('restore', { order_ref: order.id })) >= 400) {
+      return [502, 'Stock could not be restored.']
+    }
+    order.status = status
   }
   if (method === 'PATCH' && action === 'status') {
     if (!admin) return [403, 'Administrator role is required.']
+    // Stock has already been given back, so these orders stay closed.
+    if (CLOSED.includes(order.status)) return [409, 'This order is closed.']
+    if (CLOSED.includes(body.status) && (await changeStock('restore', { order_ref: order.id })) >= 400) {
+      return [502, 'Stock could not be restored.']
+    }
     order.status = body.status
   }
   return [200, order]

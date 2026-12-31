@@ -34,8 +34,8 @@ export default function Cart() {
   }
 
   return (
-    <>
-      <h1>Your cart</h1>
+    <div className="panel">
+      <h1>My Cart</h1>
       {loading && <p>Loading…</p>}
       {(error || message) && <p role="alert">{error || message}</p>}
       {data && !data.items.length && <p>Your cart is empty. <Link to="/books">Browse books</Link></p>}
@@ -67,6 +67,6 @@ export default function Cart() {
           <button disabled={busy} onClick={checkout}>Place order</button>
         </>
       )}
-    </>
+    </div>
   )
 }

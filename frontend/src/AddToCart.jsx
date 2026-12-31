@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { send } from './api.js'
+import Icon from './Icon.jsx'
 import { getUser } from './session.js'
 
 export default function AddToCart({ book }) {
@@ -20,7 +21,7 @@ export default function AddToCart({ book }) {
 
   return (
     <p>
-      <button onClick={add}>Add to cart</button> <span role="status">{message}</span>
+      <button onClick={add}><Icon name="cart" /> Add to cart</button> <span role="status">{message}</span>
     </p>
   )
 }

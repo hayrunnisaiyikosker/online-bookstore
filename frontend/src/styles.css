@@ -65,3 +65,19 @@ aside .toggle { display:none; }
 td input[name="stock"] {
   width: 6rem;
 }
+
+/* Keep the page from shifting when a scrollbar appears or the menu changes. */
+html { overflow-y:scroll; scrollbar-gutter:stable; }
+header { position:sticky; top:0; z-index:5; background:var(--paper); max-width:none; display:grid;
+  grid-template-columns:1fr minmax(0,36rem) 1fr; align-items:center; gap:.5rem 1rem;
+  padding:.75rem max(1rem, calc((100% - 68rem) / 2)); }
+header form { max-width:none; }
+header nav { grid-column:1 / -1; justify-content:center; align-items:center; min-height:2.5rem; }
+@media (max-width:45rem) { header { position:static; grid-template-columns:1fr; justify-items:center; } header form { width:100%; } }
+
+/* Narrow pages sit in the middle. */
+main:has(> .stack) { max-width:32rem; }
+main:has(.panel) { max-width:52rem; }
+.panel > h1, main > .stack button { text-align:center; }
+.panel > p, .panel > a { display:block; text-align:center; }
+.panel > button { display:block; margin:auto; }

@@ -27,8 +27,8 @@ export default function OrderDetails() {
   if (error) return <p role="alert">{error}</p>
 
   return (
-    <>
-      <Link to="/orders">← Your orders</Link>
+    <div className="panel">
+      <Link to="/orders">← My Orders</Link>
       <h1>Order</h1>
       <p>Status: <strong>{statusLabel(order.status)}</strong></p>
       <ul>
@@ -45,6 +45,6 @@ export default function OrderDetails() {
           <button disabled={busy} onClick={() => pay('fail')}>Simulate failed payment</button>
         </fieldset>
       )}
-    </>
+    </div>
   )
 }
