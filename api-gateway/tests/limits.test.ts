@@ -99,8 +99,9 @@ describe("request checks", () => {
     const res = await upload("image/png", twoMegabytes);
     expect(res.status).toBe(200);
     expect(res.body.received).toBe(twoMegabytes);
-    expect((await upload("image/png", twoMegabytes + 1)).status).toBe(413);
-    expect((await upload("text/html", 10)).status).toBe(415);
+    // Only says that 1 byte too many is coming; the gateway must refuse it without waiting.
+    const tooBig = await upload("image/png", 0).set("Content-Length", String(twoMegabytes + 1));
+    expect(tooBig.status).toBe(413);    expect((await upload("text/html", 10)).status).toBe(415);
   });
 
   test("refuses data of unknown size", async () => {
