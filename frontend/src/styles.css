@@ -95,3 +95,7 @@ header form { position:relative; }
   .details > .cover { max-width:14rem; margin-inline:auto; }
   .feature > a { margin-inline:auto; }
 }
+
+footer { border-top:1px solid var(--line); margin-top:3rem; padding:1.5rem 1rem; text-align:center; color:var(--stone); }
+footer nav { display:flex; justify-content:center; gap:1.25rem; margin:.5rem 0; }
+footer a { color:var(--green); }

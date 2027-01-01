@@ -16,6 +16,7 @@ import Orders from './pages/Orders.jsx'
 import OrderDetails from './pages/OrderDetails.jsx'
 import AdminOrders from './pages/AdminOrders.jsx'
 import RequireAdmin from './RequireAdmin.jsx'
+import Footer from './Footer.jsx'
 import './styles.css'
 
 document.documentElement.lang = language
@@ -44,5 +45,6 @@ createRoot(document.getElementById('root')).render(
         <Route path="*" element={<p>{t('Page not found.')}</p>} />
       </Routes>
     </main>
+    <Footer />
   </BrowserRouter>,
 )

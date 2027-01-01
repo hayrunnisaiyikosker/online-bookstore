@@ -13,6 +13,8 @@ export const language = saved() === 'tr' ? 'tr' : 'en'
 export const locale = language === 'tr' ? 'tr-TR' : 'en-GB'
 
 const TR = {
+  'Footer': 'Alt bilgi',
+  'SFWE415 Software Architecture project, Group 3. Demo store, no real sales.': 'SFWE415 Yazılım Mimarisi projesi, 3. Grup. Demo mağazadır, gerçek satış yapılmaz.',
   'Recently viewed': 'Son baktıkların',
   'More in {x}': '{x} türünde başka kitaplar',
   'Administrator role is required.': 'Bu işlem için yönetici olmalısın.',
