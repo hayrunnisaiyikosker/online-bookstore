@@ -1,0 +1,5 @@
+# Loaded only when running "docker compose" in this folder (local trials).
+services:
+  catalog:
+    ports:
+      - "127.0.0.1:8000:8000"
