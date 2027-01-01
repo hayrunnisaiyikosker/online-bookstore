@@ -15,6 +15,7 @@ import Cart from './pages/Cart.jsx'
 import Orders from './pages/Orders.jsx'
 import OrderDetails from './pages/OrderDetails.jsx'
 import AdminOrders from './pages/AdminOrders.jsx'
+import RequireAdmin from './RequireAdmin.jsx'
 import './styles.css'
 
 document.documentElement.lang = language
@@ -27,9 +28,12 @@ createRoot(document.getElementById('root')).render(
         <Route path="/" element={<Home />} />
         <Route path="/books" element={<Books />} />
         <Route path="/books/:id" element={<BookDetails />} />
-        <Route path="/admin/books" element={<AdminBooks />} />
-        <Route path="/admin/books/:id" element={<AdminBookForm />} />
-        <Route path="/admin/lists" element={<AdminLists />} />
+        <Route element={<RequireAdmin />}>
+          <Route path="/admin/books" element={<AdminBooks />} />
+          <Route path="/admin/books/:id" element={<AdminBookForm />} />
+          <Route path="/admin/lists" element={<AdminLists />} />
+          <Route path="/admin/orders" element={<AdminOrders />} />
+        </Route>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/profile" element={<Profile />} />
@@ -37,7 +41,6 @@ createRoot(document.getElementById('root')).render(
         <Route path="/cart" element={<Cart />} />
         <Route path="/orders" element={<Orders />} />
         <Route path="/orders/:id" element={<OrderDetails />} />
-        <Route path="/admin/orders" element={<AdminOrders />} />
         <Route path="*" element={<p>{t('Page not found.')}</p>} />
       </Routes>
     </main>

@@ -57,6 +57,7 @@ const TR = {
   'to write a review.': 'yorum yazmak için.',
   'No reviews yet.': 'Henüz yorum yok.',
   'Page not found.': 'Sayfa bulunamadı.',
+  'This page is for administrators only.': 'Bu sayfa yalnızca yöneticiler içindir.',
   'Loading…': 'Yükleniyor…',
   'Choose at least one author.': 'En az bir yazar seçin.',
   'Edit book': 'Kitabı düzenle',

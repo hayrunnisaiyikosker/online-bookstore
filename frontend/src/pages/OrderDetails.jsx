@@ -37,7 +37,7 @@ export default function OrderDetails() {
           <li key={item.book_id}>{item.quantity} × {item.title}: {price(item.line_total)}</li>
         ))}
       </ul>
-      <p><strong>Total: {price(order.total)}</strong></p>
+      <p><strong>{t('Total')}: {price(order.total)}</strong></p>
       {message && <p role="alert">{message}</p>}
       {order.status === 'PENDING_PAYMENT' && (
         <fieldset>

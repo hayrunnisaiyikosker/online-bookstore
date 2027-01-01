@@ -64,7 +64,7 @@ export default function Cart() {
               </tbody>
             </table>
           </div>
-          <p><strong>Total: {price(data.total)}</strong></p>
+          <p><strong>{t('Total')}: {price(data.total)}</strong></p>
           <button disabled={busy} onClick={checkout}>{t('Place order')}</button>
         </>
       )}

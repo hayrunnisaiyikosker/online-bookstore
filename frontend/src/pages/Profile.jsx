@@ -1,6 +1,6 @@
 import { t } from '../i18n.js'
 import { useState } from 'react'
-import { Navigate } from 'react-router'
+import { Navigate, useNavigate } from 'react-router'
 import { send, useApi } from '../api.js'
 import { getUser, saveUser } from '../session.js'
 
@@ -9,6 +9,7 @@ export default function Profile() {
 }
 
 function ProfileForm() {
+  const navigate = useNavigate()
   const { data, error, loading } = useApi('/users/me')
   const [message, setMessage] = useState('')
 
@@ -19,6 +20,7 @@ function ProfileForm() {
       await send('PUT', '/users/me', { fullName: body.fullName })
       saveUser({ fullName: body.fullName })
       setMessage(t('Saved.'))
+      navigate('/profile', { replace: true }) // redraws the name in the header
     } catch (e) {
       setMessage(e.message)
     }
