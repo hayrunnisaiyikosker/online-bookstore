@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react'
 
 import { request } from './session.js'
+import { t } from './i18n.js'
 
 // The catalog sends {"error": {"message"}}; the gateway and User Service send {"error": "text"}.
-const errorText = (body) => (typeof body?.error === 'string' ? body.error : body?.error?.message)
+const errorText = (body) => {
+  const text = typeof body?.error === 'string' ? body.error : body?.error?.message
+  return text && t(text)
+}
 
 export function useApi(path) {
   const [state, setState] = useState({ path, loading: true })

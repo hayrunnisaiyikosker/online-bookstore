@@ -6,7 +6,7 @@ Order Service are built by other team members.
 
 ## Features
 - Browse, search, filter, sort and paginate books; book details and reviews
-- Favorites (stored in the browser), English or Turkish interface
+- Favorites and recently viewed books (stored in the browser), search suggestions, English or Turkish interface
 - Login, registration and profile screens
 - Cart, checkout, test payment and order history (the Order Service provides the data)
 - Admin: books, cover upload, stock, authors, genres, publishers, orders

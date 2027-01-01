@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
 
 import { useFavorites } from './favorites.js'
 import Icon from './Icon.jsx'
+import SearchBox from './SearchBox.jsx'
 import { getUser, logout } from './session.js'
 
 export default function Header() {
@@ -14,20 +15,10 @@ export default function Header() {
   const user = getUser()
   const [favorites] = useFavorites()
 
-  function search(event) {
-    event.preventDefault()
-    const q = new FormData(event.currentTarget).get('q').trim()
-    navigate(q ? `/books?${new URLSearchParams({ q })}` : '/books')
-  }
-
   return (
     <header>
       <Link to="/" className="brand">BookNest</Link>
-      <form onSubmit={search} role="search" key={current}>
-        <input name="q" aria-label={t('Search books')} placeholder={t('Title, author or ISBN')}
-          maxLength={100} defaultValue={current} />
-        <button aria-label={t('Search')}><Icon name="search" /></button>
-      </form>
+      <SearchBox current={current} key={current} />
       <nav className="tags">
         <Link to="/books"><Icon name="book" />{t('Books')}</Link>
         <Link to="/favorites"><Icon name="heart" />{t('Favorites')}{favorites.length > 0 && ` (${favorites.length})`}</Link>

@@ -1,3 +1,6 @@
+import { useEffect } from 'react'
+import BookCard from '../BookCard.jsx'
+import { remember } from '../recent.js'
 import { t } from '../i18n.js'
 import { Link, useParams } from 'react-router'
 import { useApi } from '../api.js'
@@ -7,9 +10,23 @@ import Reviews from '../Reviews.jsx'
 import AddToCart from '../AddToCart.jsx'
 import Cover from '../Cover.jsx'
 
+function Similar({ book }) {
+  const { data } = useApi(`/books?genre_id=${book.genres[0].id}&page_size=7`)
+  const others = data?.items.filter((b) => b.id !== book.id).slice(0, 6)
+  if (!others?.length) return null
+  return (
+    <section>
+      <h2>{t('More in {x}', book.genres[0].name)}</h2>
+      <ul className="grid shelf">{others.map((b) => <BookCard key={b.id} book={b} />)}</ul>
+    </section>
+  )
+}
+
 export default function BookDetails() {
   const { id } = useParams()
   const { data: book, error, loading } = useApi(`/books/${encodeURIComponent(id)}`)
+
+  useEffect(() => { if (book) remember(book) }, [book])
 
   if (loading) return <p>{t('Loading…')}</p>
   if (error) return <p role="alert">{error}</p>
@@ -33,6 +50,7 @@ export default function BookDetails() {
       </div>
     </article>
     <Reviews key={id} bookId={book.id} />
+    {book.genres.length > 0 && <Similar key={`similar-${id}`} book={book} />}
     </>
   )
 }

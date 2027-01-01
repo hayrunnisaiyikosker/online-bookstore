@@ -1,3 +1,4 @@
+import { recentBooks } from '../recent.js'
 import { t } from '../i18n.js'
 import { Link } from 'react-router'
 import { useApi } from '../api.js'
@@ -58,6 +59,18 @@ export default function Home() {
           {others.map((book) => <BookCard key={book.id} book={book} />)}
         </ul>
       </section>
+      {recentBooks().length > 0 && (
+        <section>
+          <h2>{t('Recently viewed')}</h2>
+          <ul className="grid shelf">
+            {recentBooks().map((book) => (
+              <li key={book.id} className="card">
+                <Link to={`/books/${book.id}`}><Cover book={book} /><h2>{book.title}</h2></Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {genres.data?.items.map((genre) => <Shelf key={genre.id} genre={genre} />)}
       <p><Link to="/books">{t('All books →')}</Link></p>
     </>
